@@ -187,7 +187,7 @@ class Butler(App):
         if 'pomodoro' in low or 'focus' in low:
             self.say('Nova','Focus mode, Boss: 25 minutes work, phone down, then 5 minutes rest. Start now.'); return
         if 'sos' in low or 'emergency' in low:
-            webbrowser.open('tel:911'); self.say('Nova','Opening emergency dialer.'); returnif not self.key.text.strip():
+            webbrowser.open('tel:911'); self.say('Nova','Opening emergency dialer.'); return
         if not self.key.text.strip():
             self.say('Nova','Boss, paste Gemini API key in top box first.'); return
         self.say('Nova','Thinking...')
