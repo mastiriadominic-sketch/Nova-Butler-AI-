@@ -33,6 +33,8 @@ jobs:
       - name: Build APK
         run: |
           set -o pipefail
+          export PIP_CONSTRAINT=$PWD/constraints.txt
+          export SETUPTOOLS_USE_DISTUTILS=stdlib
           yes | buildozer android debug 2>&1 | tee build.log
       - name: Show error
         if: failure()
