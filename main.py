@@ -159,9 +159,37 @@ class Butler(App):
             notes = self.data['notes']
             self.say('Nova','\n'.join(notes) if notes else 'No notes yet.'); return
         if low.startswith('remind '):
-            self.data['reminders'].append(msg[7:]); self.save(); self.say('Nova','Reminder saved in list.'); return
+            self.data['reminders'].append(msg[7:]); self.save(); self.say('Nova','Reminder saved in list.'); return   
+        if 'quote' in low or 'verse' in low:
+            self.say('Nova','Discipline beats motivation, Boss. Small steps daily build empires.'); return
+        if 'password' in low:
+            import random, string
+            pw = ''.join(random.choice(string.ascii_letters+string.digits+'!@#$') for _ in range(14))
+            self.say('Nova','Strong password: '+pw); return
+        if 'coin' in low:
+            import random; self.say('Nova','Coin: '+random.choice(['Heads','Tails'])); return
+        if 'dice' in low:
+            import random; self.say('Nova','Dice: '+str(random.randint(1,6))); return
+        if low.startswith('calc '):
+            try: self.say('Nova','Answer: '+str(eval(msg[5:], {'__builtins__':{}}, {})))
+            except Exception: self.say('Nova','Calc example: calc 250*4+100')
+            return
+        if low.startswith('usd '):
+            try: self.say('Nova',f"{float(msg[4:])} USD is about {float(msg[4:])*27:.2f} ZMW, rate changes daily.")
+            except Exception: self.say('Nova','Example: usd 10')
+            return
+        if 'weather' in low:
+            webbrowser.open('https://www.google.com/search?q=weather+Lusaka')
+            self.say('Nova','Opening Lusaka weather.'); return
+        if 'news' in low:
+            webbrowser.open('https://news.google.com')
+            self.say('Nova','Opening news.'); return
+        if 'pomodoro' in low or 'focus' in low:
+            self.say('Nova','Focus mode, Boss: 25 minutes work, phone down, then 5 minutes rest. Start now.'); return
+        if 'sos' in low or 'emergency' in low:
+            webbrowser.open('tel:911'); self.say('Nova','Opening emergency dialer.'); returnif not self.key.text.strip():
         if not self.key.text.strip():
-            self.say('Nova','Boss, paste Gemini API key in top box first, then ask again.'); return
+            self.say('Nova','Boss, paste Gemini API key in top box first.'); return
         self.say('Nova','Thinking...')
         threading.Thread(target=self.ai, args=(msg,), daemon=True).start()
 
