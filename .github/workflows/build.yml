@@ -28,6 +28,7 @@ jobs:
           sed -i 's/android.api = 33/android.api = 33\nandroid.sdk = 33\nandroid.ndk = 25b\np4a.branch = v2024.01.21/' buildozer.spec
           sed -i 's/kivy==2.3.1/kivy==2.3.0/g' buildozer.spec
           sed -i 's/kivy = 2.3.1/kivy==2.3.0/g' buildozer.spec
+          printf 'setuptools==69.5.1\nwheel==0.43.0\ncython==3.0.10\npip==24.0\n' > constraints.txt
           cat buildozer.spec
       - name: Build APK
         run: |
