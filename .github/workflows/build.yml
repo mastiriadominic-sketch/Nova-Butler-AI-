@@ -16,13 +16,30 @@ jobs:
       - name: Install tools
         run: |
           sudo apt update
-          sudo apt install -y git zip unzip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake gettext
+          sudo apt install -y git zip unzip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake gettext libltdl-dev
           pip install --upgrade pip
           pip install buildozer==1.5.0 "cython<3.1"
+      - name: Fix spec
+        run: |
+          sed -i '/p4a.branch/d' buildozer.spec
+          sed -i 's/android.api = 33/android.api = 34/' buildozer.spec
+          cat buildozer.spec
       - name: Build APK
-        run: yes | buildozer android debug
+        run: |
+          set -o pipefail
+          yes | buildozer android debug 2>&1 | tee build.log
+      - name: Show error
+        if: failure()
+        run: grep -i -A 5 -B 5 "FAILURE\|What went wrong\|error:" build.log | tail -n 200
       - name: Upload APK
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: Nova-Butler-APK
           path: bin/*.apk
+      - name: Upload log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
